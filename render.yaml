@@ -1,0 +1,40 @@
+databases:
+  - name: shortener-db
+    plan: free
+    databaseName: shortener
+    user: shortener
+
+services:
+  - type: web
+    name: url-shortener
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: shortener-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: shortener-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: shortener-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: shortener-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: shortener-db
+          property: password
+      - key: APP_VISITOR_SALT
+        generateValue: true
+      - key: APP_TRUST_FORWARDED_HEADERS
+        value: "true"
+      # Set this to the public URL once the service has one.
+      - key: APP_BASE_URL
+        sync: false
