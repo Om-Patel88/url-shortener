@@ -37,12 +37,14 @@ public class LinkService {
     private final LinkRepository links;
     private final CodeGenerator codes;
     private final UrlValidator urlValidator;
+    private final LinkCache cache;
     private final SecureRandom random = new SecureRandom();
 
-    public LinkService(LinkRepository links, CodeGenerator codes, UrlValidator urlValidator) {
+    public LinkService(LinkRepository links, CodeGenerator codes, UrlValidator urlValidator, LinkCache cache) {
         this.links = links;
         this.codes = codes;
         this.urlValidator = urlValidator;
+        this.cache = cache;
     }
 
     public CreatedLink create(String rawUrl, String alias, Integer expiresInDays) {
@@ -62,6 +64,8 @@ public class LinkService {
         Link link = custom
                 ? insertWithAlias(alias, url, token, now, expiresAt)
                 : insertWithGeneratedCode(url, token, now, expiresAt);
+        // someone may have hit this code before it existed, drop the cached miss
+        cache.invalidate(link.code());
         return new CreatedLink(link, token);
     }
 
@@ -106,6 +110,7 @@ public class LinkService {
             throw new ApiException(HttpStatus.FORBIDDEN, "forbidden", "Wrong or missing manage token");
         }
         links.deleteById(link.id());
+        cache.invalidate(code);
     }
 
     static void validateAlias(String alias) {
