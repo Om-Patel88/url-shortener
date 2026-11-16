@@ -144,13 +144,23 @@ Unit tests cover the code generator, the token bucket (with a fake clock), the u
 
 ## Deploying
 
-`render.yaml` is a Render blueprint for a free web service (built from the Dockerfile) plus a free Postgres. After the first deploy set `APP_BASE_URL` to the public URL of the service, since that is what short links are built from.
+`render.yaml` is a Render blueprint for a free web service built from the Dockerfile. The database is a free Postgres on [Neon](https://neon.tech), because Render deletes its own free databases after a month.
+
+1. Create a Neon project and copy the connection details.
+2. Create the blueprint on Render from this repo. It asks for three values:
+   - `DB_URL`: `jdbc:postgresql://<neon-host>/<database>?sslmode=require`
+   - `DB_USER` and `DB_PASSWORD`: the Neon role and its password
+3. After the first deploy set `APP_BASE_URL` to the public URL of the service, since that is what short links are built from.
+
+Both free tiers go to sleep when idle, so the first request after a quiet period takes a while.
 
 Configuration is through environment variables:
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | local Postgres | Database connection |
+| `DB_URL` | not set | Full JDBC URL, overrides host, port and name |
+| `DB_HOST`, `DB_PORT`, `DB_NAME` | local Postgres | Database location when `DB_URL` is not set |
+| `DB_USER`, `DB_PASSWORD` | `shortener` | Database login |
 | `APP_BASE_URL` | `http://localhost:8080` | Public URL used in short links |
 | `APP_VISITOR_SALT` | dev value | Salt for visitor hashes, set this in production |
 | `APP_TRUST_FORWARDED_HEADERS` | `false` | Read the client IP from `X-Forwarded-For` (needed behind a proxy) |
