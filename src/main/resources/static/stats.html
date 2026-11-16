@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link stats - snip</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="stats.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="">snip</a>
+      <a class="nav-link" href="index.html">Shorten a link</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Link stats</h1>
+
+      <form id="lookup" class="card hidden" novalidate>
+        <div class="lookup">
+          <div class="field">
+            <label for="code">Short code or short link</label>
+            <input id="code" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="abc1234">
+          </div>
+          <button class="primary" type="submit">Show stats</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="stats" class="hidden">
+        <section class="card" aria-labelledby="link-title">
+          <div class="stat-head">
+            <div>
+              <h2 id="link-title" class="result-label">Short link</h2>
+              <p class="short-url"><a id="short" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+              <a id="target" class="target" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <div class="actions">
+              <button id="copy" type="button">Copy</button>
+              <button id="refresh" type="button">Refresh</button>
+            </div>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Created</dt>
+              <dd id="created"></dd>
+            </div>
+            <div>
+              <dt>Expires</dt>
+              <dd id="expires"></dd>
+            </div>
+            <div>
+              <dt>Total clicks</dt>
+              <dd id="total" class="big"></dd>
+            </div>
+            <div>
+              <dt id="unique-label">Unique visitors</dt>
+              <dd id="unique" class="big"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="card" aria-labelledby="chart-title">
+          <div class="toolbar">
+            <h2 id="chart-title">Daily clicks</h2>
+            <div class="segmented" role="group" aria-label="Time range">
+              <button type="button" data-days="7" aria-pressed="false">7 days</button>
+              <button type="button" data-days="30" aria-pressed="true">30 days</button>
+              <button type="button" data-days="90" aria-pressed="false">90 days</button>
+            </div>
+          </div>
+          <div id="chart" class="chart"></div>
+        </section>
+
+        <div class="breakdowns">
+          <section class="card" aria-labelledby="referrers-title">
+            <h2 id="referrers-title">Referrers</h2>
+            <ul id="referrers" class="breakdown"></ul>
+            <p class="empty">No referrers yet.</p>
+          </section>
+          <section class="card" aria-labelledby="browsers-title">
+            <h2 id="browsers-title">Browsers</h2>
+            <ul id="browsers" class="breakdown"></ul>
+            <p class="empty">No browser data yet.</p>
+          </section>
+          <section class="card" aria-labelledby="devices-title">
+            <h2 id="devices-title">Devices</h2>
+            <ul id="devices" class="breakdown"></ul>
+            <p class="empty">No device data yet.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Built by <a href="https://www.om-patel.com">Om Patel</a></span>
+      <a href="https://github.com/Om-Patel88/url-shortener">Source</a>
+    </div>
+  </footer>
+</body>
+</html>

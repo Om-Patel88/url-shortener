@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>snip - short links with click stats</title>
+  <meta name="description" content="Shorten a long URL and see who clicks it.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="">snip</a>
+      <a class="nav-link" href="stats.html">Look up stats</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Make a long link short.</h1>
+      <p class="lede">Paste a URL, get a short one, and see how many people click it.</p>
+
+      <form id="shorten-form" class="card" novalidate>
+        <div class="field">
+          <label for="url">Long URL</label>
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com/a/very/long/path" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="alias">Custom alias <span class="hint">(optional)</span></label>
+            <div class="prefix-input">
+              <span id="alias-prefix">/</span>
+              <input id="alias" name="alias" type="text" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="alias-hint">
+            </div>
+            <span id="alias-hint" class="hint">3 to 32 letters, digits, _ or -</span>
+          </div>
+          <div class="field">
+            <label for="expires">Expires</label>
+            <select id="expires" name="expires">
+              <option value="">Never</option>
+              <option value="1">After 1 day</option>
+              <option value="7">After 7 days</option>
+              <option value="30">After 30 days</option>
+              <option value="90">After 90 days</option>
+            </select>
+          </div>
+        </div>
+        <button id="submit" class="primary" type="submit">Shorten</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="result" class="card result hidden" aria-labelledby="result-title">
+        <h2 id="result-title" class="result-label">Your short link</h2>
+        <p class="short-url"><a id="result-short" href="#"></a></p>
+        <span id="result-target" class="target"></span>
+        <div class="actions">
+          <button id="result-copy" class="primary" type="button">Copy</button>
+          <a id="result-open" class="button" href="#" target="_blank" rel="noopener noreferrer">Open</a>
+          <a id="result-stats" class="button" href="stats.html">View stats</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="mine-title">
+        <h2 id="mine-title">Your links</h2>
+        <p class="note">There are no accounts. Links are managed from the browser that created them, so clearing site data here means you can no longer delete them.</p>
+        <ul id="links" class="links"></ul>
+        <p id="links-empty" class="empty">Links you shorten in this browser show up here.</p>
+        <p id="links-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Built by <a href="https://www.om-patel.com">Om Patel</a></span>
+      <a href="https://github.com/Om-Patel88/url-shortener">Source</a>
+    </div>
+  </footer>
+</body>
+</html>
